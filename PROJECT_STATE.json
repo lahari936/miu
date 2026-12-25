@@ -1,5 +1,5 @@
 {
-  "current_phase": 12,
+  "current_phase": 13,
   "current_task": "Next PRD phase",
   "completed_tasks": [
     "init",
@@ -13,10 +13,10 @@
     "Style five themes, illustrated mascot variants and keyboard workspace",
     "Add native Android offline companion and platform startup adapters",
     "Exercise recovery, benchmark storage and harden imports and model loading",
-    "Build unsigned Windows MSI, EXE and tested portable preview"
+    "Build unsigned Windows MSI, EXE and tested portable preview",
+    "Prepare private preview website and test responsive demo"
   ],
   "pending_tasks": [
-    12,
     13
   ],
   "acceptance_criteria": "docs/PRD.md",
@@ -31,7 +31,8 @@
     "8 format, lint, compile, unittest and mypy",
     "9 format, lint, compile, unittest and mypy",
     "10 format, lint, compile, unittest and mypy",
-    "11 format, lint, compile, unittest and mypy"
+    "11 format, lint, compile, unittest and mypy",
+    "12 format, lint, compile, unittest and mypy"
   ],
   "known_bugs": [],
   "blockers": [
@@ -45,8 +46,9 @@
     "Screen reader, custom palette contrast and per-monitor live QA outstanding",
     "Android SDK and device unavailable, no authenticated sync yet, macOS and Linux unverified",
     "Native integration, long soak, accessibility, decoder isolation and audit of bundled libraries remain",
-    "MSI inventory only, no installation, signing, updates, stores or CI execution"
+    "MSI inventory only, no installation, signing, updates, stores or CI execution",
+    "Deployment held, no public release assets or verified download links"
   ],
-  "last_successful_commit": "880dab127432cf6a2d734284d2284948e20c9630",
-  "next_executable_action": "Execute phase 12"
+  "last_successful_commit": "83dec1eb4dd88e2ec8665ad830ec8968082764ba",
+  "next_executable_action": "Execute phase 13"
 }

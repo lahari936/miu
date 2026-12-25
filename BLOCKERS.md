@@ -21,3 +21,5 @@
 - 10. Native integration, long soak, accessibility, decoder isolation and audit of bundled libraries remain
 
 - 11. MSI inventory only, no installation, signing, updates, stores or CI execution
+
+- 12. Deployment held, no public release assets or verified download links

@@ -3,3 +3,4 @@ Run python -m unittest -v in the environment with QT_QPA_PLATFORM=offscreen. Cov
 No verified physical mic, external app insertion, live tray, screen reader, pairing, Android or non-Windows sessions. Reopening after uncommitted close does not simulate power loss.
 Phase 10 local run passed 10 tests plus the source smoke test. The first frozen build failed at QtCore import due to an incompatible ICU from the ambient PATH. Moving that library out of the generated bundle allowed the same smoke test to pass. Windows build script now limits DLL discovery.
 Clean Windows package and extracted ZIP passed offscreen --smoke. release/check.py verified SHA256 sums, ZIP integrity and 259 MSI file sizes. No actual installer execution.
+Headless Chrome passed release/web_test.py at 375 and 1366 pixels. Verified plain-text note rendering, screenshot switch and availability navigation. Inspected both hero renders.

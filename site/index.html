@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miu • Your little second brain</title>
+<meta name="description" content="A desktop bunny for quick notes, local voice capture, reminders and opportunity tracking. Explore Miu's Windows preview.">
+<meta property="og:title" content="Meet Miu, your little second brain"><meta property="og:image" content="inbox.png">
+<link rel="icon" href="bunny.svg"><link rel="stylesheet" href="milk.css"><script defer src="demo.js"></script></head>
+<body><header><a class="logo" href="./"><img alt="" width="40" src="bunny.svg">Miu</a>
+<nav><a href="#inside">Features</a><a href="#privacy">Privacy</a><a href="#community">Community</a></nav><a class="pill" href="download.html">Get Miu</a></header>
+<main>
+<section class="hero"><div><small>THE WINDOWS PREVIEW   /   0.1.0</small>
+<h1>Everything on<br>your mind, <em>one little companion.</em></h1>
+<p>Meet Miu, a tiny desktop bunny who keeps your notes, voice memos and deadlines together on your computer.</p>
+<a class="pill" href="#try">Try the inbox ↓</a> <a class="link" href="#inside">See the app</a></div>
+<div class="meadow"><span>✦</span><button id="pet" aria-label="Say hello to Miu"><img src="bunny.svg" alt="Miu, a cream bunny with a strawberry bow"></button><output id="bubble">What’s on your mind?</output><b>✧</b></div></section>
+<section id="try"><div><small>01   /   QUICK CAPTURE</small><h2>Catch it while<br>it’s fresh.</h2>
+<p>On desktop, press <kbd>Ctrl + Alt + M</kbd> to open your inbox. Try adding a note here. This demo forgets everything when you refresh.</p></div>
+<div class="paper"><strong>Inbox</strong><ul id="notes" aria-live="polite"><li>Bring a sketchbook to the park</li><li>Follow up on the fellowship application</li></ul>
+<form><input aria-label="New demo note" placeholder="Type a thought…" required maxlength="250"><button class="pill">Save</button></form></div></section>
+<section id="inside"><div><small>02   /   IN THE APP</small><h2>A home for the little things.</h2>
+<p>Save a file, find a thought by date, schedule a stretch break or check on an application. Pick a view below.</p>
+<div id="views"><button>Inbox</button><button>Today</button><button>Opportunities</button><button>Settings</button></div></div>
+<img id="shot" alt="Miu inbox with example notes" src="inbox.png" loading="lazy" width="820" height="745"></section>
+<section id="voice"><div><small>03   /   VOICE</small><h2>Talk it through.</h2>
+<p>Record a voice note or use an optional local Whisper model. Windows dictation uses Ctrl + Alt + D and still needs live app testing.</p></div>
+<div class="paper"><strong>Offline benchmark</strong><p>Listen to the synthetic English test and reveal the measured transcript.</p><audio controls preload="none" src="sample.wav"></audio>
+<details><summary>Show transcript</summary>Remember to send the project report tomorrow morning.<p>Whisper base • 3.62 seconds of audio. Warm transcription took 4.11–6.93 seconds in two local runs.</p></details></div></section>
+<section id="privacy"><div><small>04   /   PRIVACY</small><h2>Yours to keep.</h2><p>Your inbox lives in a local SQLite file. Attachments stay in a managed folder. No account or mandatory cloud service.</p></div>
+<div><details open><summary>Privacy policy</summary>This static site has no analytics or persistent demo storage. Hosting providers can log requests. Miu uses a global shortcut listener and records only on command. Optional model downloads contact the model host. Local files, exports and backups are unencrypted. Trash persists until you clear it.</details>
+<details><summary>Can I take my notes with me?</summary>In Settings choose Export ZIP. The archive includes Trash and attachments. Use Import ZIP on another desktop. Device sync is unavailable.</details>
+<details><summary>Is Miu free?</summary>The original code is <a href="LICENSE.txt">MIT licensed</a>. The current preview is private. There is no paid AI requirement.</details></div></section>
+<section id="community"><div><small>05   /   COMMUNITY</small><h2>Grow with Miu.</h2><p>Help test keyboard access, language accuracy or a new color palette. Contributors with access can use the private <a href="https://github.com/lahari936/niu">source repository</a>.</p></div>
+<div><details open><summary>Preview notes · 0.1.0</summary>First Windows preview with local inbox, reminders, search, opportunity board and five themes. Portable smoke tested. No public release.</details>
+<details><summary>Roadmap</summary>Validate installation and voice insertion, test Android sharing, then explore encrypted pairing.</details>
+<details><summary>Report a security problem</summary>Use GitHub private vulnerability reporting if enabled, or request a private maintainer channel. Never put private notes or sensitive details in an issue.</details></div></section></main>
+<footer>Miu  ♡  Your little second brain <a href="download.html">Installation guide →</a></footer></body></html>
