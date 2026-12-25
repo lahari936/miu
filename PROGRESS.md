@@ -11,3 +11,5 @@
 - 5. Schedule tasks, focus sessions, recurring wellness prompts and water logs
 
 - 6. Add dated evidence retrieval, topic expansion and local file indexing
+
+- 7. Integrate opportunity board, deadline reminders and safe CSV

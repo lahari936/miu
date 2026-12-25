@@ -11,3 +11,5 @@
 - 5. Schedule tasks, focus sessions, recurring wellness prompts and water logs | Remaining Only explicit command patterns and fixed intervals, OS alerts and DST transitions unverified
 
 - 6. Add dated evidence retrieval, topic expansion and local file indexing | Remaining Limited synonym matching, no embeddings, optional OCR needs Tesseract, parser isolation pending
+
+- 7. Integrate opportunity board, deadline reminders and safe CSV | Remaining URL host extraction only, single attachment at creation, follow-ups tracked separately

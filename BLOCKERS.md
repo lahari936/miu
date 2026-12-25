@@ -11,3 +11,5 @@
 - 5. Only explicit command patterns and fixed intervals, OS alerts and DST transitions unverified
 
 - 6. Limited synonym matching, no embeddings, optional OCR needs Tesseract, parser isolation pending
+
+- 7. URL host extraction only, single attachment at creation, follow-ups tracked separately

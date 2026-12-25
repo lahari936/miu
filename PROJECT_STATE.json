@@ -1,5 +1,5 @@
 {
-  "current_phase": 7,
+  "current_phase": 8,
   "current_task": "Next PRD phase",
   "completed_tasks": [
     "init",
@@ -8,10 +8,10 @@
     "Persist searchable captures, managed media and reversible edits",
     "Add opt-in voice recording, local Whisper worker and guarded dictation",
     "Schedule tasks, focus sessions, recurring wellness prompts and water logs",
-    "Add dated evidence retrieval, topic expansion and local file indexing"
+    "Add dated evidence retrieval, topic expansion and local file indexing",
+    "Integrate opportunity board, deadline reminders and safe CSV"
   ],
   "pending_tasks": [
-    7,
     8,
     9,
     10,
@@ -26,7 +26,8 @@
     "3 format, lint, compile, unittest and mypy",
     "4 format, lint, compile, unittest and mypy",
     "5 format, lint, compile, unittest and mypy",
-    "6 format, lint, compile, unittest and mypy"
+    "6 format, lint, compile, unittest and mypy",
+    "7 format, lint, compile, unittest and mypy"
   ],
   "known_bugs": [],
   "blockers": [
@@ -35,8 +36,9 @@
     "Large copies synchronous, media codecs and real drag gestures unverified",
     "Live mic and app insertion, human accents, streaming, VAD accuracy and push-to-talk need validation",
     "Only explicit command patterns and fixed intervals, OS alerts and DST transitions unverified",
-    "Limited synonym matching, no embeddings, optional OCR needs Tesseract, parser isolation pending"
+    "Limited synonym matching, no embeddings, optional OCR needs Tesseract, parser isolation pending",
+    "URL host extraction only, single attachment at creation, follow-ups tracked separately"
   ],
-  "last_successful_commit": "33731d2b30a702f2a40daf3d6555692fd4e9e2dd",
-  "next_executable_action": "Execute phase 7"
+  "last_successful_commit": "9a387a0b4c6a474b16b7dd61547abf1b61189031",
+  "next_executable_action": "Execute phase 8"
 }

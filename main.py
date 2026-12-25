@@ -150,6 +150,9 @@ class Home(W.QWidget):
 
         self.planner = Planner(self, button, row)
         self.tabs.currentChanged.connect(lambda _: self.planner.refresh())
+        from board import Board
+
+        self.board = Board(self, button, row)
         self.settings.addStretch()
         self.timer = C.QTimer(self)
         self.timer.timeout.connect(self.tick)
