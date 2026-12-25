@@ -35,7 +35,7 @@ if __name__ == "__main__":
     def capture():
         h.capture()
         app.processEvents()
-        h.hide()
+        h.note.hide()
 
     result["capture_ms"] = measure(capture)
     result["save_ms"] = measure(lambda: h.box.add("hello"))

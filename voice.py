@@ -84,7 +84,9 @@ class Voice:
     def notice(self, s):
         self.h.box.info.setText(s)
         self.h.tray.setToolTip(s)
-        if not self.h.isVisible():
+        if hasattr(self.h, "note"):
+            self.h.note.voice_state(s)
+        if not self.h.isVisible() and not self.h.note.isVisible():
             self.h.tray.showMessage("Miu", s)
 
     def meter(self):
@@ -233,7 +235,7 @@ class Voice:
             elif self.action == 2:
                 if not native.insert(self.target, text):
                     self.h.capture()
-                    self.h.box.text.insertPlainText(text)
+                    self.h.note.editor.insertPlainText(text)
                     self.done("Focus changed. Review transcript in composer.")
                     continue
             else:

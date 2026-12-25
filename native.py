@@ -81,7 +81,33 @@ def insert(target, text):
             kb.type(char)
     return True
 
-    # end insertion
+
+def register_keys(hwnd):
+    registered = {}
+    for identifier, letter, action in [
+        (0x4351, "M", "capture"),
+        (0x4352, "D", "dictate"),
+    ]:
+        # MOD_NOREPEAT | MOD_CONTROL | MOD_ALT
+        if ctypes.windll.user32.RegisterHotKey(
+            ctypes.c_void_p(hwnd), identifier, 0x4003, ord(letter)
+        ):
+            registered[identifier] = action
+    return registered
+
+
+def unregister_keys(hwnd, bindings):
+    for identifier in bindings:
+        ctypes.windll.user32.UnregisterHotKey(ctypes.c_void_p(hwnd), identifier)
+
+
+def key_message(message, bindings):
+    from ctypes.wintypes import MSG
+
+    msg = MSG.from_address(int(message))
+    if msg.message == 0x0312:
+        return bindings.get(msg.wParam)
+    return None
 
 
 def login_file():

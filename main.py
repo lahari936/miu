@@ -34,6 +34,10 @@ class Pet(W.QLabel):
             | Qt.WindowType.WindowStaysOnTopHint,
         )
         self.host = host
+        self.setWindowTitle("Miu bunny")
+        self.setToolTip(
+            "Click for a note · Drag to move · Ctrl + scroll to resize · Right-click for settings"
+        )
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setFixedSize(128, 158)
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -57,6 +61,7 @@ class Pet(W.QLabel):
         )
 
     def pose(self, state):
+        self.state = state
         self.reset.stop()
         self.anim.stop()
         glyph, dy = {
@@ -92,6 +97,14 @@ class Pet(W.QLabel):
         if state in ("saving", "celebrating", "error", "reminding"):
             self.reset.start(1600)
 
+    def wheelEvent(self, e):
+        if e.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            size = self.host.appearance.size
+            size.setValue(size.value() + (8 if e.angleDelta().y() > 0 else -8))
+            e.accept()
+        else:
+            e.ignore()
+
     def mousePressEvent(self, e):
         self.anim.stop()
         self.origin = e.globalPosition().toPoint()
@@ -101,11 +114,21 @@ class Pet(W.QLabel):
         self.move(self.start + e.globalPosition().toPoint() - self.origin)
 
     def mouseReleaseEvent(self, e):
+        from sticky import fit
+
+        self.move(fit(self.pos(), self.size(), self.screen().availableGeometry()))
         self.host.cfg.setValue("position", self.pos())
+        if (
+            self.pos() - self.start
+        ).manhattanLength() >= 5 and self.host.note.isVisible():
+            self.host.note.anchor()
         if e.button() == Qt.MouseButton.RightButton:
             self.host.menu.popup(e.globalPosition().toPoint())
         elif (self.pos() - self.start).manhattanLength() < 5:
-            self.host.capture()
+            if self.host.note.isVisible():
+                self.host.note.hide()
+            else:
+                self.host.capture()
 
 
 class Home(W.QWidget):
@@ -159,6 +182,17 @@ class Home(W.QWidget):
 
         self.appearance = Style(self, button, row)
         self.settings.addStretch()
+        from sticky import Sticky
+
+        self.note = Sticky(self)
+        for label, fn in [
+            ("Recent notes", self.note.history),
+            ("Pet settings", self.note.settings),
+            ("Workspace", self.workspace),
+        ]:
+            action = G.QAction(label, self)
+            action.triggered.connect(lambda checked=False, cb=fn: cb())
+            self.menu.insertAction(self.focus, action)
         self.timer = C.QTimer(self)
         self.timer.timeout.connect(self.tick)
         self.hot.connect(self.shortcut)
@@ -166,6 +200,9 @@ class Home(W.QWidget):
             self.tray.show()
             self.visibility()
             self.timer.start(3000)
+            if sys.platform == "win32":
+                self.register_windows_keys()
+                return
             try:
                 from pynput.keyboard import GlobalHotKeys
 
@@ -178,6 +215,29 @@ class Home(W.QWidget):
                 self.keys.start()
             except (ImportError, OSError, RuntimeError):
                 self.tray.showMessage("Miu", "Global shortcuts unavailable")
+
+    def register_windows_keys(self):
+        self.bindings = native.register_keys(int(self.winId()))
+        app = C.QCoreApplication.instance()
+        if app:
+            app.aboutToQuit.connect(self.release_keys)
+        if len(self.bindings) != 2:
+            self.tray.showMessage(
+                "Miu", "A shortcut is already in use. Click the bunny to capture."
+            )
+
+    def release_keys(self):
+        if hasattr(self, "bindings"):
+            native.unregister_keys(int(self.winId()), self.bindings)
+            self.bindings.clear()
+
+    def nativeEvent(self, event_type, message):
+        if sys.platform == "win32" and hasattr(self, "bindings"):
+            key = native.key_message(message, self.bindings)
+            if key:
+                self.hot.emit(key)
+                return True, 0
+        return super().nativeEvent(event_type, message)
 
     def page(self, name):
         panel = W.QWidget()
@@ -193,6 +253,7 @@ class Home(W.QWidget):
         return box
 
     def restart(self):
+        self.release_keys()
         subprocess.Popen(native.command())
         W.QApplication.quit()
 
@@ -210,11 +271,17 @@ class Home(W.QWidget):
         self.capture()
 
     def capture(self):
-        self.tabs.setCurrentIndex(0)
+        self.note.reveal()
+        self.note.compose()
+
+    def workspace(self, index=0):
+        self.note.hide()
+        self.tabs.setCurrentIndex(index)
         self.showNormal()
         self.raise_()
         self.activateWindow()
-        self.box.text.setFocus()
+        if index == 0:
+            self.box.text.setFocus()
 
     def closeEvent(self, e):
         if W.QSystemTrayIcon.isSystemTrayAvailable():
@@ -231,12 +298,13 @@ if __name__ == "__main__":
 
         with tempfile.TemporaryDirectory() as folder:
             check = Home(Path(folder), False)
-            check.box.text.setPlainText("offline smoke")
-            check.box.save()
+            check.note.editor.setPlainText("offline smoke")
+            check.note.commit()
             check.pet.show()
             check.capture()
             app.processEvents()
             ok = bool(check.box.store.find("smoke")) and not check.pet.pixmap().isNull()
+            check.note.hide()
             check.voice.abort()
             check.box.store.db.close()
             check.cfg.sync()
@@ -251,9 +319,7 @@ if __name__ == "__main__":
             )
         )
     )
-    if (
-        not home.cfg.contains("position")
-        or not W.QSystemTrayIcon.isSystemTrayAvailable()
-    ):
+    app.aboutToQuit.connect(home.note.flush)
+    if "--note" in sys.argv:
         home.capture()
     sys.exit(app.exec())

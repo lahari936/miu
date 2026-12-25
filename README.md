@@ -6,7 +6,9 @@ Miu is a local desktop inbox with a draggable bunny. Save a thought, keep an att
 
 **0.1.0 developer preview.** Windows 11 x64 source and packaged offscreen tests passed. This is a development build. No public downloads, signed installers or verified live dictation yet. Android source is experimental. See [test report](docs/TEST_REPORT.md) and [open gaps](BLOCKERS.md).
 
-![Capture, save, search and change theme](docs/demo.gif)
+![The quick note](docs/quick-note.png) ![Resize the bunny in Settings](docs/pet-settings.png)
+
+**Click the desktop bunny to write.** The cursor is ready immediately. Save with Ctrl+Enter, or tuck a new draft away with Esc. Choose the sliders icon for Pet size and Theme. Ctrl+scroll over the bunny also resizes it. [Interaction guide](docs/STICKY.md)
 
 ## Run locally
 
@@ -26,15 +28,19 @@ From the repository root run `python -m http.server 8765 --bind 127.0.0.1 --dire
 
 ## First five minutes
 
-1. Click Miu or press Ctrl + Alt + M. Drag to move. Right-click for focus mode, restart or quit. Use the tray to restore a hidden bunny.
+1. Click Miu or press Ctrl + Alt + M. Drag the bunny to move it. Right-click for Workspace, focus mode or Quit. Use the tray to restore a hidden bunny.
 2. Type a thought and press Ctrl + Enter. Paste images or links, use Attach, or drop a file onto the bunny. Double-click an entry to preview Markdown or supported media. Save file exports an attachment to a location you choose.
-3. Press Ctrl + K to search. Try “Find the internship link I saved today”. Index trusted PDFs, text files or images explicitly with Index file. OCR needs Tesseract on PATH. Restore in Trash reverses deletion. Storage permanently purges trash and orphaned files.
+3. Press Ctrl + K to open Recent and search. Choose Open workspace for the full inbox. Try “Find the internship link I saved today”. Index trusted PDFs, text files or images explicitly with Index file. OCR needs Tesseract on PATH. Restore in Trash reverses deletion. Storage permanently purges trash and orphaned files.
 4. Today schedules a task for a local date. Repeat uses elapsed minutes. Try “Remind me every two hours to drink water” in the composer. Keep Miu running for alerts. Quiet hours defer notifications. Log water manually. Complete ends recurring tasks.
 5. Select a link in Inbox and use Opportunities → Add. Use local YYYY-MM-DD HH:MM dates. Double-click to change status. Export CSV respects filters.
 
 ### Optional speech
 
 Install FFmpeg and openai-whisper in a trusted separate Python environment. In Settings enter its absolute python.exe path. Select base and choose Download / warm once with network access. The worker uses the local cache thereafter. Voice note stores the audio before transcription. Spoken thought keeps the transcript only. Use voice notes for important recordings. Ctrl + Alt + D toggles experimental Windows dictation. Test in a blank editor. Keep focus stable and avoid sensitive fields. See [voice results](docs/VOICE.md).
+
+### Expanded workspace
+
+![Expanded workspace demo](docs/demo.gif)
 
 ### Maintenance
 

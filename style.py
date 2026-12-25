@@ -36,7 +36,8 @@ class Style:
         self.theme.addItems(list(themes))
         self.theme.setCurrentText(str(h.cfg.value("theme", "Strawberry Milk")))
         self.size = W.QSpinBox()
-        self.size.setRange(76, 250)
+        self.size.setRange(52, 256)
+        self.size.setAccessibleName("Pet size in pixels")
         self.size.setValue(int(str(h.cfg.value("size", 128))))
         self.size.setSuffix(" px")
         self.opacity = W.QSpinBox()
@@ -46,6 +47,7 @@ class Style:
         row(
             h.settings,
             self.theme,
+            W.QLabel("Pet size"),
             self.size,
             self.opacity,
             button("Accent", self.accent),
@@ -83,9 +85,31 @@ class Style:
         h.cfg.setValue("theme", name)
         h.cfg.setValue("size", n)
         h.cfg.setValue("opacity", self.opacity.value())
+        from sticky import fit
+
+        was = h.pet.size()
+        center = h.pet.geometry().center()
+        h.pet.anim.stop()
         h.pet.setFixedSize(n, n + 30)
+        if was != h.pet.size():
+            h.pet.move(
+                fit(
+                    center - C.QPoint(n // 2, (n + 30) // 2),
+                    h.pet.size(),
+                    h.pet.screen().availableGeometry(),
+                )
+            )
+            h.cfg.setValue("position", h.pet.pos())
         h.pet.setWindowOpacity(self.opacity.value() / 100)
-        h.pet.pose("idle")
+        h.pet.pose(h.pet.state)
+        if (
+            hasattr(h, "note")
+            and h.note.isVisible()
+            and h.note.geometry().intersects(h.pet.geometry())
+        ):
+            h.note.anchor()
+        if hasattr(h, "note"):
+            h.note.theme()
         bg, soft, accent = themes[name]
         dark = name == "Midnight Bloom"
         accent = str(h.cfg.value("accent", accent))

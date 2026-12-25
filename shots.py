@@ -28,6 +28,12 @@ if __name__ == "__main__":
     h.box.text.setPlainText("Pick up fresh flowers on the way home")
     h.capture()
     app.processEvents()
+    h.note.grab().save("docs/quick-note.png")
+    h.note.settings()
+    app.processEvents()
+    h.note.grab().save("docs/pet-settings.png")
+    h.workspace()
+    app.processEvents()
     Path("site").mkdir(exist_ok=True)
     for i, n in enumerate(["inbox", "today", "opportunities", "settings"]):
         h.tabs.setCurrentIndex(i)

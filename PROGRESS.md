@@ -27,3 +27,5 @@
 - 13. Document setup, contribution, privacy, troubleshooting and preview launch
 
 - Published the source repository and documented the local website demo. Binary distribution remains on hold.
+
+- Desktop update — bunny opens Quick note. Added Recent, draft recovery and pet size settings. Windows native and offscreen checks passed.
