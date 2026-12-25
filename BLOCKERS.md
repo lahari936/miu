@@ -19,3 +19,5 @@
 - 9. Android SDK and device unavailable, no authenticated sync yet, macOS and Linux unverified
 
 - 10. Native integration, long soak, accessibility, decoder isolation and audit of bundled libraries remain
+
+- 11. MSI inventory only, no installation, signing, updates, stores or CI execution

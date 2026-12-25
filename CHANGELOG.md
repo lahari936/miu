@@ -19,3 +19,5 @@
 - 9. Add native Android offline companion and platform startup adapters
 
 - 10. Exercise recovery, benchmark storage and harden imports and model loading
+
+- 11. Build unsigned Windows MSI, EXE and tested portable preview

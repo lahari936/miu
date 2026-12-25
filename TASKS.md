@@ -19,3 +19,5 @@
 - 9. Add native Android offline companion and platform startup adapters | Remaining Android SDK and device unavailable, no authenticated sync yet, macOS and Linux unverified
 
 - 10. Exercise recovery, benchmark storage and harden imports and model loading | Remaining Native integration, long soak, accessibility, decoder isolation and audit of bundled libraries remain
+
+- 11. Build unsigned Windows MSI, EXE and tested portable preview | Remaining MSI inventory only, no installation, signing, updates, stores or CI execution

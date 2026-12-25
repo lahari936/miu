@@ -1,0 +1,92 @@
+name: Build Miu preview
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        type: boolean
+        default: false
+        description: Create private release draft after all builds
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libxkbcommon0 libpulse0 libxcb-cursor0 libopengl0
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python -m pip install python-msilib==0.7.4
+          ./package.ps1
+          ./installers.ps1
+      - if: runner.os != 'Windows'
+        run: |
+          python -m PyInstaller --windowed --name Miu --add-data 'bunny.svg:.' --add-data 'speech.py:.' --hidden-import pynput.keyboard._${{ runner.os == 'macOS' && 'darwin' || 'xorg' }} --hidden-import pynput.mouse._${{ runner.os == 'macOS' && 'darwin' || 'xorg' }} main.py
+          dist/Miu/Miu --smoke
+      - if: runner.os == 'macOS'
+        run: |
+          /usr/libexec/PlistBuddy -c 'Add :NSMicrophoneUsageDescription string Record voice notes when requested' dist/Miu.app/Contents/Info.plist
+          hdiutil create -volname Miu -srcfolder dist/Miu.app dist/Miu-${{ runner.arch }}-unsigned.dmg
+      - if: runner.os == 'Linux'
+        run: bash release/linux.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Miu-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            dist/*.msi
+            dist/*.exe
+            dist/*.zip
+            dist/*.dmg
+            dist/*.deb
+            dist/*.AppImage
+            dist/*.txt
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: gradle -p android assembleDebug bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Android-unsigned-and-debug
+          path: |
+            android/app/build/outputs/apk/debug/*.apk
+            android/app/build/outputs/bundle/release/*.aab
+  draft:
+    if: inputs.draft
+    needs: [desktop, android]
+    environment: release-approval
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: artifacts
+      - run: |
+          cd artifacts
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > ../SUMS
+          gh release create v0.1.0-preview.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --generate-notes ../SUMS $(find . -type f)
+        env:
+          GH_TOKEN: ${{ github.token }}
