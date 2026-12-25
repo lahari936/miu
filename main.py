@@ -140,6 +140,9 @@ class Home(W.QWidget):
         self.settings = self.page("Settings")
         if sys.platform == "win32":
             self.toggle("Start with Windows", "startup", native.startup)
+        from inbox import Inbox
+
+        self.box = Inbox(self, button, row)
         self.settings.addStretch()
         self.timer = C.QTimer(self)
         self.timer.timeout.connect(self.tick)
@@ -189,6 +192,7 @@ class Home(W.QWidget):
         self.showNormal()
         self.raise_()
         self.activateWindow()
+        self.box.text.setFocus()
 
     def closeEvent(self, e):
         if W.QSystemTrayIcon.isSystemTrayAvailable():

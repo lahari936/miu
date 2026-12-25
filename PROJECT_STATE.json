@@ -1,13 +1,13 @@
 {
-  "current_phase": 3,
+  "current_phase": 4,
   "current_task": "Next PRD phase",
   "completed_tasks": [
     "init",
     "Select native Qt architecture and acceptance gates",
-    "Build transparent bunny, workspace, tray and OS hooks"
+    "Build transparent bunny, workspace, tray and OS hooks",
+    "Persist searchable captures, managed media and reversible edits"
   ],
   "pending_tasks": [
-    3,
     4,
     5,
     6,
@@ -22,13 +22,15 @@
   "acceptance_criteria": "docs/PRD.md",
   "test_results": [
     "1 format, lint, compile",
-    "2 format, lint, compile, unittest and mypy"
+    "2 format, lint, compile, unittest and mypy",
+    "3 format, lint, compile, unittest and mypy"
   ],
   "known_bugs": [],
   "blockers": [
     "No proprietary source audit or model comparison yet",
-    "Live shortcuts, monitor scaling, startup and fullscreen need interactive checks"
+    "Live shortcuts, monitor scaling, startup and fullscreen need interactive checks",
+    "Large copies synchronous, media codecs and real drag gestures unverified"
   ],
-  "last_successful_commit": "e6e06dc20a4a653a945335091eecb0a1bed54a2b",
-  "next_executable_action": "Execute phase 3"
+  "last_successful_commit": "99b7a0cd413dc6d83b6a12b5dc692b78c0a0995a",
+  "next_executable_action": "Execute phase 4"
 }

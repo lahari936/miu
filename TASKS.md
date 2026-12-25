@@ -3,3 +3,5 @@
 - 1. Select native Qt architecture and acceptance gates | Remaining No proprietary source audit or model comparison yet
 
 - 2. Build transparent bunny, workspace, tray and OS hooks | Remaining Live shortcuts, monitor scaling, startup and fullscreen need interactive checks
+
+- 3. Persist searchable captures, managed media and reversible edits | Remaining Large copies synchronous, media codecs and real drag gestures unverified

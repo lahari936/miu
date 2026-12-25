@@ -3,3 +3,5 @@
 - 1. Select native Qt architecture and acceptance gates
 
 - 2. Build transparent bunny, workspace, tray and OS hooks
+
+- 3. Persist searchable captures, managed media and reversible edits
