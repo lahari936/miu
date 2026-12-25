@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.*cache/
+build/
+dist/
+*.spec
+*.wav
+*.db*
+*.log
+*.zip
+*.exe
+*.msi
+.gradle/
+local.properties
