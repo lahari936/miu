@@ -24,6 +24,8 @@ class UI(unittest.TestCase):
 
     def test_pet(self):
         self.assertTrue(self.h.pet.windowFlags() & Qt.WindowType.FramelessWindowHint)
+        for i in range(5):
+            self.h.appearance.theme.setCurrentIndex(i)
         self.h.pet.pose("celebrating")
         self.h.capture()
         self.assertTrue(self.h.isVisible())

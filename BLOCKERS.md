@@ -13,3 +13,5 @@
 - 6. Limited synonym matching, no embeddings, optional OCR needs Tesseract, parser isolation pending
 
 - 7. URL host extraction only, single attachment at creation, follow-ups tracked separately
+
+- 8. Screen reader, custom palette contrast and per-monitor live QA outstanding

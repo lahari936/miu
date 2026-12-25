@@ -13,3 +13,5 @@
 - 6. Add dated evidence retrieval, topic expansion and local file indexing | Remaining Limited synonym matching, no embeddings, optional OCR needs Tesseract, parser isolation pending
 
 - 7. Integrate opportunity board, deadline reminders and safe CSV | Remaining URL host extraction only, single attachment at creation, follow-ups tracked separately
+
+- 8. Style five themes, illustrated mascot variants and keyboard workspace | Remaining Screen reader, custom palette contrast and per-monitor live QA outstanding

@@ -78,7 +78,9 @@ class Pet(W.QLabel):
         painter.setPen(G.QColor("#ac2851"))
         painter.setFont(G.QFont("Segoe UI", 11, 700))
         painter.drawText(0, 0, self.width(), 25, Qt.AlignmentFlag.AlignCenter, glyph)
-        G.QIcon(str(art)).paint(painter, 0, 23, self.width(), self.height() - 25)
+        from style import draw
+
+        draw(painter, self, art)
         painter.end()
         pix.setDevicePixelRatio(2)
         self.setPixmap(pix)
@@ -115,7 +117,7 @@ class Home(W.QWidget):
         root.mkdir(exist_ok=True, parents=True)
         self.cfg = C.QSettings(str(root / "prefs.ini"), C.QSettings.Format.IniFormat)
         self.setWindowTitle("Miu   •   Your little second brain")
-        self.resize(760, 655)
+        self.resize(820, 740)
         self.pet = Pet(self)
         self.menu = W.QMenu(self)
         self.tray = W.QSystemTrayIcon(G.QIcon(str(art)), self)
@@ -153,6 +155,9 @@ class Home(W.QWidget):
         from board import Board
 
         self.board = Board(self, button, row)
+        from style import Style
+
+        self.appearance = Style(self, button, row)
         self.settings.addStretch()
         self.timer = C.QTimer(self)
         self.timer.timeout.connect(self.tick)

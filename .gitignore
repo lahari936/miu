@@ -12,3 +12,5 @@ dist/
 *.msi
 .gradle/
 local.properties
+
+build-before.png

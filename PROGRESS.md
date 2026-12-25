@@ -13,3 +13,5 @@
 - 6. Add dated evidence retrieval, topic expansion and local file indexing
 
 - 7. Integrate opportunity board, deadline reminders and safe CSV
+
+- 8. Style five themes, illustrated mascot variants and keyboard workspace
