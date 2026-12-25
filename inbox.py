@@ -179,6 +179,16 @@ class Inbox:
         text = self.text.toPlainText().strip()
         if not text:
             return
+        if not self.editing:
+            import datetime
+
+            from planner import parse
+
+            cmd = parse(text, datetime.datetime.now())
+            if cmd:
+                self.h.planner.add(*cmd)
+                self.text.clear()
+                return
         if self.editing:
             meta = json.loads(self.editing["meta"])
             meta["tags"] = self.tags.text()

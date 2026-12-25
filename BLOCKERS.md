@@ -7,3 +7,5 @@
 - 3. Large copies synchronous, media codecs and real drag gestures unverified
 
 - 4. Live mic and app insertion, human accents, streaming, VAD accuracy and push-to-talk need validation
+
+- 5. Only explicit command patterns and fixed intervals, OS alerts and DST transitions unverified

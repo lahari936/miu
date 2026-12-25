@@ -7,3 +7,5 @@
 - 3. Persist searchable captures, managed media and reversible edits
 
 - 4. Add opt-in voice recording, local Whisper worker and guarded dictation
+
+- 5. Schedule tasks, focus sessions, recurring wellness prompts and water logs

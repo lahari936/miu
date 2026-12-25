@@ -7,3 +7,5 @@
 - 3. Persist searchable captures, managed media and reversible edits | Remaining Large copies synchronous, media codecs and real drag gestures unverified
 
 - 4. Add opt-in voice recording, local Whisper worker and guarded dictation | Remaining Live mic and app insertion, human accents, streaming, VAD accuracy and push-to-talk need validation
+
+- 5. Schedule tasks, focus sessions, recurring wellness prompts and water logs | Remaining Only explicit command patterns and fixed intervals, OS alerts and DST transitions unverified

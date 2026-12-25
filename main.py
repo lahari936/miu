@@ -146,6 +146,10 @@ class Home(W.QWidget):
         from voice import Voice
 
         self.voice = Voice(self, button, row)
+        from planner import Planner
+
+        self.planner = Planner(self, button, row)
+        self.tabs.currentChanged.connect(lambda _: self.planner.refresh())
         self.settings.addStretch()
         self.timer = C.QTimer(self)
         self.timer.timeout.connect(self.tick)
@@ -188,6 +192,7 @@ class Home(W.QWidget):
         self.pet.setVisible(not self.focus.isChecked() and not native.fullscreen())
 
     def tick(self):
+        self.planner.tick()
         self.visibility()
 
     def shortcut(self, key):
