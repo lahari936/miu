@@ -15,3 +15,5 @@
 - 7. URL host extraction only, single attachment at creation, follow-ups tracked separately
 
 - 8. Screen reader, custom palette contrast and per-monitor live QA outstanding
+
+- 9. Android SDK and device unavailable, no authenticated sync yet, macOS and Linux unverified

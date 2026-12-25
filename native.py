@@ -13,6 +13,31 @@ def command():
 
 
 def startup(enabled):
+    if sys.platform != "win32":
+        import plistlib
+
+        p = login_file()
+        if not enabled:
+            p.unlink(missing_ok=True)
+            return
+        p.parent.mkdir(parents=True, exist_ok=True)
+        if sys.platform == "darwin":
+            p.write_bytes(
+                plistlib.dumps(
+                    dict(
+                        Label="org.miu.app", ProgramArguments=command(), RunAtLoad=True
+                    )
+                )
+            )
+        else:
+            import json
+
+            p.write_text(
+                "[Desktop Entry]\nType=Application\nName=Miu\nExec="
+                + " ".join(json.dumps(x) for x in command())
+                + "\n"
+            )
+        return
     if sys.platform == "win32":
         import winreg
 
@@ -55,3 +80,13 @@ def insert(target, text):
         if char.isprintable():
             kb.type(char)
     return True
+
+    # end insertion
+
+
+def login_file():
+    return Path.home() / (
+        "Library/LaunchAgents/org.miu.app.plist"
+        if sys.platform == "darwin"
+        else ".config/autostart/miu.desktop"
+    )

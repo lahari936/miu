@@ -15,3 +15,5 @@
 - 7. Integrate opportunity board, deadline reminders and safe CSV | Remaining URL host extraction only, single attachment at creation, follow-ups tracked separately
 
 - 8. Style five themes, illustrated mascot variants and keyboard workspace | Remaining Screen reader, custom palette contrast and per-monitor live QA outstanding
+
+- 9. Add native Android offline companion and platform startup adapters | Remaining Android SDK and device unavailable, no authenticated sync yet, macOS and Linux unverified

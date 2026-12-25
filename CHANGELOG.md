@@ -15,3 +15,5 @@
 - 7. Integrate opportunity board, deadline reminders and safe CSV
 
 - 8. Style five themes, illustrated mascot variants and keyboard workspace
+
+- 9. Add native Android offline companion and platform startup adapters

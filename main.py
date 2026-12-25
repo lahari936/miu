@@ -140,8 +140,8 @@ class Home(W.QWidget):
         outer.addWidget(self.tabs)
         self.inbox = self.page("Inbox")
         self.settings = self.page("Settings")
-        if sys.platform == "win32":
-            self.toggle("Start with Windows", "startup", native.startup)
+        if sys.platform in ("win32", "linux", "darwin"):
+            self.toggle("Start at login", "startup", native.startup)
         from inbox import Inbox
 
         self.box = Inbox(self, button, row)
