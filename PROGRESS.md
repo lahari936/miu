@@ -25,3 +25,5 @@
 - 12. Prepare private preview website and test responsive demo
 
 - 13. Document setup, contribution, privacy, troubleshooting and preview launch
+
+- Published the source repository and documented the local website demo. Binary distribution remains on hold.

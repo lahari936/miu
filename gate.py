@@ -47,7 +47,7 @@ if gap != "none":
 if phase == 13:
     state.update(
         repository="https://github.com/lahari936/miu",
-        release="0.1.0 private preview",
+        release="0.1.0 developer preview",
         pending_tasks=state["blockers"],
         known_bugs=[
             "Synchronous copying can stall UI",

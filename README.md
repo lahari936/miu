@@ -4,7 +4,7 @@ Everything on your mind, one little companion.
 
 Miu is a local desktop inbox with a draggable bunny. Save a thought, keep an attachment, schedule a reminder or track an application. No account or subscription. The repository is named **miu**. The app is named **Miu**.
 
-**0.1.0 private preview.** Windows 11 x64 source and packaged offscreen tests passed. This is a development build. No public downloads, signed installers or verified live dictation yet. Android source is experimental. See [test report](docs/TEST_REPORT.md) and [open gaps](BLOCKERS.md).
+**0.1.0 developer preview.** Windows 11 x64 source and packaged offscreen tests passed. This is a development build. No public downloads, signed installers or verified live dictation yet. Android source is experimental. See [test report](docs/TEST_REPORT.md) and [open gaps](BLOCKERS.md).
 
 ![Capture, save, search and change theme](docs/demo.gif)
 
@@ -19,6 +19,10 @@ python -m venv .venv
 ```
 
 For the local portable build extract the whole ZIP and launch Miu.exe alongside its _internal folder. Verify the original preview against [the recorded hashes](docs/windows-preview-checksums.txt). New builds produce different hashes. Respect Windows security warnings. The MSI and Setup EXE have not undergone clean-machine installation testing.
+
+## Local website demo
+
+From the repository root run `python -m http.server 8765 --bind 127.0.0.1 --directory site` and open [localhost](http://localhost:8765/). The demo is separate from the desktop inbox and clears on refresh.
 
 ## First five minutes
 

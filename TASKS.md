@@ -25,3 +25,5 @@
 - 12. Prepare private preview website and test responsive demo | Remaining Deployment held, no public release assets or verified download links
 
 - 13. Document setup, contribution, privacy, troubleshooting and preview launch | Remaining Private preview only. Public launch requires remaining QA, signing and owner approval
+
+- Published the source repository and documented the local website demo. Binary distribution remains on hold.
