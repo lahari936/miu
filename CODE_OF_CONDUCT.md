@@ -1,0 +1,2 @@
+# Community conduct
+Respect different backgrounds, language abilities and access needs. Critique code and evidence. No harassment, discrimination, threats, unsolicited promotion or sharing private information. Report concerns privately to the repository owner. Maintainers should acknowledge reports, protect confidentiality and disclose conflicts. Responses may include a warning, content removal or participation restrictions. Request reconsideration from an uninvolved maintainer when available.

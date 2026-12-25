@@ -1,0 +1,2 @@
+# Reporting security issues
+For the current preview, use GitHub private vulnerability reporting under Security if enabled. Otherwise ask the owner for a private contact without disclosing details. Include version, platform, affected component, impact and minimal synthetic reproduction. Omit notes, credentials, logs and personal media. Avoid public disclosure until maintainers have assessed impact and prepared a fix. Configure and verify a private reporting channel before public launch. Only the current preview branch is under review. See [audit](docs/SECURITY_AUDIT.md).

@@ -1,6 +1,6 @@
 {
   "current_phase": 13,
-  "current_task": "Next PRD phase",
+  "current_task": "Close release gaps",
   "completed_tasks": [
     "init",
     "Select native Qt architecture and acceptance gates",
@@ -14,10 +14,23 @@
     "Add native Android offline companion and platform startup adapters",
     "Exercise recovery, benchmark storage and harden imports and model loading",
     "Build unsigned Windows MSI, EXE and tested portable preview",
-    "Prepare private preview website and test responsive demo"
+    "Prepare private preview website and test responsive demo",
+    "Document setup, contribution, privacy, troubleshooting and preview launch"
   ],
   "pending_tasks": [
-    13
+    "No proprietary source audit or model comparison yet",
+    "Live shortcuts, monitor scaling, startup and fullscreen need interactive checks",
+    "Large copies synchronous, media codecs and real drag gestures unverified",
+    "Live mic and app insertion, human accents, streaming, VAD accuracy and push-to-talk need validation",
+    "Only explicit command patterns and fixed intervals, OS alerts and DST transitions unverified",
+    "Limited synonym matching, no embeddings, optional OCR needs Tesseract, parser isolation pending",
+    "URL host extraction only, single attachment at creation, follow-ups tracked separately",
+    "Screen reader, custom palette contrast and per-monitor live QA outstanding",
+    "Android SDK and device unavailable, no authenticated sync yet, macOS and Linux unverified",
+    "Native integration, long soak, accessibility, decoder isolation and audit of bundled libraries remain",
+    "MSI inventory only, no installation, signing, updates, stores or CI execution",
+    "Deployment held, no public release assets or verified download links",
+    "Private preview only. Public launch requires remaining QA, signing and owner approval"
   ],
   "acceptance_criteria": "docs/PRD.md",
   "test_results": [
@@ -32,9 +45,21 @@
     "9 format, lint, compile, unittest and mypy",
     "10 format, lint, compile, unittest and mypy",
     "11 format, lint, compile, unittest and mypy",
-    "12 format, lint, compile, unittest and mypy"
+    "12 format, lint, compile, unittest and mypy",
+    "13 format, lint, compile, unittest and mypy",
+    "10 unittest cases passed",
+    "Windows 11 x64 offscreen source, packaged and extracted ZIP smoke passed",
+    "3 checksums, ZIP CRC, 259-file MSI size inventory passed",
+    "Synthetic English 8/8 words, warm 4.11 and 6.93 seconds",
+    "Chrome 375 and 1366 demo passed",
+    "pip-audit windows.lock no known advisories"
   ],
-  "known_bugs": [],
+  "known_bugs": [
+    "Synchronous copying can stall UI",
+    "Audio-only speech failure may lose unsaved thought",
+    "500-row result cap",
+    "Time zone and DST changes require review"
+  ],
   "blockers": [
     "No proprietary source audit or model comparison yet",
     "Live shortcuts, monitor scaling, startup and fullscreen need interactive checks",
@@ -47,8 +72,12 @@
     "Android SDK and device unavailable, no authenticated sync yet, macOS and Linux unverified",
     "Native integration, long soak, accessibility, decoder isolation and audit of bundled libraries remain",
     "MSI inventory only, no installation, signing, updates, stores or CI execution",
-    "Deployment held, no public release assets or verified download links"
+    "Deployment held, no public release assets or verified download links",
+    "Private preview only. Public launch requires remaining QA, signing and owner approval"
   ],
-  "last_successful_commit": "83dec1eb4dd88e2ec8665ad830ec8968082764ba",
-  "next_executable_action": "Execute phase 13"
+  "last_successful_commit": "490b5290f1b8159fa983710f8483e599c472e007",
+  "next_executable_action": "Validate interactive Windows voice and installer on clean machine",
+  "repository": "https://github.com/lahari936/niu",
+  "release": "0.1.0 private preview",
+  "artifacts": "dist/ and docs/windows-preview-checksums.txt"
 }

@@ -23,3 +23,5 @@
 - 11. Build unsigned Windows MSI, EXE and tested portable preview
 
 - 12. Prepare private preview website and test responsive demo
+
+- 13. Document setup, contribution, privacy, troubleshooting and preview launch

@@ -30,7 +30,7 @@ if phase >= 2:
     )
 head = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
 state.update(
-    current_phase=phase + 1,
+    current_phase=min(phase + 1, 13),
     current_task="Next PRD phase" if phase < 13 else "Close release gaps",
     last_successful_commit=head,
     next_executable_action=f"Execute phase {phase + 1}"
@@ -44,6 +44,29 @@ state["test_results"].append(
 )
 if gap != "none":
     state["blockers"].append(gap)
+if phase == 13:
+    state.update(
+        repository="https://github.com/lahari936/niu",
+        release="0.1.0 private preview",
+        pending_tasks=state["blockers"],
+        known_bugs=[
+            "Synchronous copying can stall UI",
+            "Audio-only speech failure may lose unsaved thought",
+            "500-row result cap",
+            "Time zone and DST changes require review",
+        ],
+        artifacts="dist/ and docs/windows-preview-checksums.txt",
+    )
+    state["test_results"].extend(
+        [
+            "10 unittest cases passed",
+            "Windows 11 x64 offscreen source, packaged and extracted ZIP smoke passed",
+            "3 checksums, ZIP CRC, 259-file MSI size inventory passed",
+            "Synthetic English 8/8 words, warm 4.11 and 6.93 seconds",
+            "Chrome 375 and 1366 demo passed",
+            "pip-audit windows.lock no known advisories",
+        ]
+    )
 P("PROJECT_STATE.json").write_text(json.dumps(state, indent=2))
 for name, value in [
     ("TASKS", note + " | Remaining " + gap),

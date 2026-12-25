@@ -23,3 +23,5 @@
 - 11. Build unsigned Windows MSI, EXE and tested portable preview | Remaining MSI inventory only, no installation, signing, updates, stores or CI execution
 
 - 12. Prepare private preview website and test responsive demo | Remaining Deployment held, no public release assets or verified download links
+
+- 13. Document setup, contribution, privacy, troubleshooting and preview launch | Remaining Private preview only. Public launch requires remaining QA, signing and owner approval

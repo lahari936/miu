@@ -23,3 +23,5 @@
 - 11. MSI inventory only, no installation, signing, updates, stores or CI execution
 
 - 12. Deployment held, no public release assets or verified download links
+
+- 13. Private preview only. Public launch requires remaining QA, signing and owner approval
