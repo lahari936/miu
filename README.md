@@ -38,6 +38,12 @@ From the repository root run `python -m http.server 8765 --bind 127.0.0.1 --dire
 
 Install FFmpeg and openai-whisper in a trusted separate Python environment. In Settings enter its absolute python.exe path. Select base and choose Download / warm once with network access. The worker uses the local cache thereafter. Voice note stores the audio before transcription. Spoken thought keeps the transcript only. Use voice notes for important recordings. Ctrl + Alt + D toggles experimental Windows dictation. Test in a blank editor. Keep focus stable and avoid sensitive fields. See [voice results](docs/VOICE.md).
 
+### Turn a recording into a checklist
+
+Tap the mic on the sticky note, name a few tasks and tap again to stop. After local transcription, check off tasks directly on the note. They also appear in Today. The original draft stays in place. English task recognition uses common phrases and action verbs. See the [voice guide](docs/VOICE.md).
+
+![Miu checklist created from a synthetic voice note](docs/voice-tasks.png)
+
 ### Expanded workspace
 
 ![Expanded workspace demo](docs/demo.gif)

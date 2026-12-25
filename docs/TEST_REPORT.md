@@ -7,3 +7,6 @@ Phase 10 local run passed 10 tests plus the source smoke test. The first frozen 
 Clean Windows package and extracted ZIP passed offscreen --smoke. release/check.py verified SHA256 sums, ZIP integrity and 259 MSI file sizes. No actual installer execution.
 Headless Chrome passed release/web_test.py at 375 and 1366 pixels. Verified plain-text note rendering, screenshot switch and availability navigation. Inspected both hero renders.
 Sticky update passed staging and fresh ZIP extraction smoke tests. The older 0.1.0 MSI and setup remain the previous interface. The new portable build digest is in sticky-sha256.txt.
+
+Voice checklist update passed 16 tests including draft preservation, repeated transcription, completion, negation, task separation, timing and non-task input. Synthetic English audio was processed through local Whisper and the UI. No live microphone test.
+Packaged Windows --smoke --voice-test passed with site/sample.wav, cached Whisper base and FFmpeg. The app detected a task containing report. The three-task example used a separate synthetic sentence.

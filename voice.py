@@ -9,6 +9,7 @@ from PySide6 import QtMultimedia as M
 from PySide6 import QtWidgets as W
 
 import native
+from spoken_tasks import save_transcript
 
 
 class Voice:
@@ -229,18 +230,31 @@ class Voice:
             if not text:
                 self.done("No transcript. Check FFmpeg and audio.")
                 continue
-            if self.action == 0:
-                self.h.box.store.update(self.item, body=text)
-                self.h.box.refresh()
+            if self.action in (0, 1):
+                self.accept_transcript(text)
+                continue
             elif self.action == 2:
                 if not native.insert(self.target, text):
                     self.h.capture()
                     self.h.note.editor.insertPlainText(text)
                     self.done("Focus changed. Review transcript in composer.")
                     continue
-            else:
-                self.h.box.add(text)
             self.done("Transcribed locally")
+
+    def accept_transcript(self, text):
+        if self.action == 1:
+            self.item = self.h.box.add(text, kind="Note")
+        count = save_transcript(self.h.box.store, self.item, text)
+        self.h.box.refresh()
+        self.h.planner.refresh()
+        self.h.note.refresh_tasks()
+        if self.h.note.pages.currentIndex() == 1:
+            self.h.note.reload()
+        self.done(
+            f"Added {count} task" + ("s" if count != 1 else "")
+            if count
+            else "Transcript saved in Recent"
+        )
 
     def done(self, text):
         self.busy = False

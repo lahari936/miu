@@ -100,6 +100,38 @@ class UI(unittest.TestCase):
         self.assertEqual(n.editor.toPlainText(), "unfinished draft")
         self.assertEqual(h.box.store.find()[0]["body"], "watch the moon")
 
+    def test_voice_checklist(self):
+        h = self.h
+        h.capture()
+        h.note.editor.setPlainText("This draft must stay")
+        voice = h.voice
+        voice.action = 0
+        voice.item = h.box.add(
+            "", Path(__file__).parent / "site" / "sample.wav", "Voice"
+        )
+        words = "I need to buy milk, call Maya and send the report tomorrow."
+        voice.accept_transcript(words)
+        self.assertEqual(h.note.editor.toPlainText(), "This draft must stay")
+        self.assertEqual(h.note.tasks.count(), 3)
+        self.assertEqual(h.planner.list.count(), 3)
+        self.assertTrue(h.note.tasks.isVisible())
+        self.assertEqual(h.box.store.find(kind="Voice")[0]["body"], words)
+        h.note.tasks.item(0).setCheckState(Qt.CheckState.Checked)
+        app.processEvents()
+        voice.accept_transcript(words)
+        self.assertEqual(h.note.tasks.count(), 2)
+        self.assertEqual(h.planner.list.count(), 2)
+        self.assertEqual(len(h.box.store.find(kind="Task")), 3)
+        self.assertEqual(h.note.tasks.item(0).text(), "Call Maya")
+
+    def test_spoken_thought(self):
+        h = self.h
+        h.voice.action = 1
+        h.voice.accept_transcript("The sky looks beautiful.")
+        self.assertEqual(h.note.tasks.count(), 0)
+        h.voice.accept_transcript("Remember to finish the assignment.")
+        self.assertEqual(h.note.tasks.count(), 1)
+
     def test_pet(self):
         self.assertTrue(self.h.pet.windowFlags() & Qt.WindowType.FramelessWindowHint)
         for i in range(5):

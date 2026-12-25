@@ -127,7 +127,16 @@ class Sticky(W.QWidget):
         self.editor.setPlaceholderText("What’s on your mind?")
         self.editor.setTabChangesFocus(True)
         self.editor.setFrameShape(W.QFrame.Shape.NoFrame)
+        self.editor.setMinimumHeight(42)
         body.addWidget(self.editor, 1)
+        self.tasks = W.QListWidget()
+        self.tasks.setAccessibleName("Tasks from recordings")
+        self.tasks.setObjectName("spoken")
+        self.tasks.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.tasks.setTextElideMode(Qt.TextElideMode.ElideRight)
+        self.tasks.itemChanged.connect(self.task_changed)
+        body.addWidget(self.tasks)
+        self.refresh_tasks()
         self.status = W.QLabel()
         self.status.setTextFormat(Qt.TextFormat.PlainText)
         self.status.setObjectName("status")
@@ -143,7 +152,9 @@ class Sticky(W.QWidget):
             bottom, "notes", "Recent notes · Ctrl+K", self.history
         )
         self.tool(bottom, "clip", "Attach files", self.attach)
-        self.mic = self.tool(bottom, "mic", "Record a voice note", self.record)
+        self.mic = self.tool(
+            bottom, "mic", "Record a note and extract tasks", self.record
+        )
         bottom.addStretch()
         self.save = W.QPushButton("Save")
         self.save.setObjectName("save")
@@ -262,6 +273,10 @@ class Sticky(W.QWidget):
   #save:focus {{border:2px solid {ink}}}
   #status {{font-size:12px;color:{accent}}}
   QListWidget {{border:0}} QListWidget::item {{padding:7px}}
+  #spoken::item {{margin:0px;padding:4px;border:0;background:transparent;color:{ink}}}
+  #spoken::item:selected {{background:{soft};color:{ink}}}
+  #spoken::indicator {{width:15px;height:15px;border:1px solid {accent};border-radius:5px;background:{bg}}}
+  #spoken::indicator:checked {{background:{accent}}}
   QSlider:focus {{background:{soft};border-radius:10px;padding:0 5px}}
   QSlider::groove:horizontal {{height:6px;background:{soft};border-radius:3px}}
   QSlider::sub-page:horizontal {{background:{accent};border-radius:3px}}
@@ -296,6 +311,7 @@ class Sticky(W.QWidget):
 
     def compose(self):
         self.recent_button.setDisabled(bool(self.edit_id))
+        self.refresh_tasks()
         self.pages.setCurrentIndex(0)
         self.title.setText("Edit note" if self.edit_id else "Quick note")
         self.back.setVisible(bool(self.edit_id))
@@ -311,6 +327,34 @@ class Sticky(W.QWidget):
         self.gear.hide()
         self.pin.hide()
         self.scale.setFocus()
+
+    def refresh_tasks(self):
+        with C.QSignalBlocker(self.tasks):
+            self.tasks.clear()
+            rows = self.db.execute("""SELECT * FROM items WHERE kind='Task' AND flag='Inbox'
+              AND status!='Done' AND json_extract(meta,'$.voice_source') IS NOT NULL
+              ORDER BY id DESC LIMIT 100""").fetchall()
+            for r in reversed(rows):
+                item = W.QListWidgetItem(r["body"])
+                item.setToolTip(r["body"].replace("<", "&lt;"))
+                item.setData(256, r["id"])
+                item.setCheckState(Qt.CheckState.Unchecked)
+                item.setSizeHint(C.QSize(0, 28))
+                self.tasks.addItem(item)
+            self.tasks.setVisible(bool(rows) and not self.edit_id)
+            if rows:
+                self.tasks.setFixedHeight(
+                    min(3, len(rows)) * self.tasks.sizeHintForRow(0) + 4
+                )
+                self.tasks.scrollToBottom()
+
+    def task_changed(self, item):
+        if item.checkState() != Qt.CheckState.Checked:
+            return
+        task_id = item.data(256)
+        self.host.planner.complete(task_id)
+        self.flash("Task complete")
+        C.QTimer.singleShot(0, self.refresh_tasks)
 
     def history(self):
         if self.edit_id:
@@ -329,9 +373,10 @@ class Sticky(W.QWidget):
     def reload(self):
         self.list.clear()
         for r in reversed(self.host.box.store.find(self.search.text())):
-            item = W.QListWidgetItem(
-                (r["name"] or r["body"] or r["kind"]).splitlines()[0][:140]
-            )
+            label = (r["name"] or r["body"] or r["kind"]).splitlines()[0][:140]
+            if r["kind"] == "Task":
+                label = ("Done · " if r["status"] == "Done" else "Task · ") + label
+            item = W.QListWidgetItem(label)
             item.setData(256, dict(r))
             self.list.addItem(item)
 
@@ -343,7 +388,7 @@ class Sticky(W.QWidget):
         if self.pages.currentIndex() != 1:
             return
         r = it.data(256)
-        if r["kind"] not in ("Note", "Link"):
+        if r["kind"] not in ("Note", "Link", "Task"):
             self.host.box.preview(it)
             return
         self.flush()
@@ -421,7 +466,7 @@ class Sticky(W.QWidget):
             )
         )
         self.mic.setAccessibleName(
-            "Stop recording" if active else "Record a voice note"
+            "Stop recording" if active else "Record a note and extract tasks"
         )
         self.mic.setToolTip(self.mic.accessibleName())
         if active:
@@ -437,6 +482,7 @@ class Sticky(W.QWidget):
         try:
             if self.edit_id:
                 self.host.box.store.update(self.edit_id, body=text)
+                self.host.planner.refresh()
                 self.host.box.refresh()
                 self.cancel_edit()
             else:

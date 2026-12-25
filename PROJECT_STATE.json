@@ -1,6 +1,6 @@
 {
   "current_phase": 13,
-  "current_task": "Sticky desktop preview",
+  "current_task": "Voice checklist preview",
   "completed_tasks": [
     "init",
     "Select native Qt architecture and acceptance gates",
@@ -16,7 +16,8 @@
     "Build unsigned Windows MSI, EXE and tested portable preview",
     "Prepare private preview website and test responsive demo",
     "Document setup, contribution, privacy, troubleshooting and preview launch",
-    "Bunny quick capture and compact settings"
+    "Bunny quick capture and compact settings",
+    "Voice-to-task checklist with Today integration"
   ],
   "pending_tasks": [
     "No proprietary source audit or model comparison yet",
@@ -54,13 +55,15 @@
     "Synthetic English 8/8 words, warm 4.11 and 6.93 seconds",
     "Chrome 375 and 1366 demo passed",
     "pip-audit windows.lock no known advisories",
-    "13 cases plus Windows Qt click, focus, size, save and native hotkey registration"
+    "13 cases plus Windows Qt click, focus, size, save and native hotkey registration",
+    "16 tests passed and synthetic English speech produced three tasks"
   ],
   "known_bugs": [
     "Synchronous copying can stall UI",
     "Audio-only speech failure may lose unsaved thought",
     "500-row result cap",
-    "Time zone and DST changes require review"
+    "Time zone and DST changes require review",
+    "English task heuristics may miss or misclassify ambiguous speech."
   ],
   "blockers": [
     "No proprietary source audit or model comparison yet",
@@ -77,8 +80,8 @@
     "Deployment held, no public release assets or verified download links",
     "Private preview only. Public launch requires remaining QA, signing and owner approval"
   ],
-  "last_successful_commit": "7fe6306",
-  "next_executable_action": "Validate interactive Windows voice and installer on clean machine",
+  "last_successful_commit": "dc20662",
+  "next_executable_action": "Check live microphone handling and task recognition with consented speech.",
   "repository": "https://github.com/lahari936/miu",
   "release": "0.1.0 developer preview",
   "artifacts": "dist/ and docs/windows-preview-checksums.txt"

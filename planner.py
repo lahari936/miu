@@ -195,7 +195,7 @@ class Planner:
             label = (
                 time.strftime("%a %d %b   %H:%M", time.localtime(r["due"]))
                 if r["due"]
-                else "Due now"
+                else ("No deadline" if '"voice_source"' in r["meta"] else "Due now")
             )
             item = W.QListWidgetItem(
                 label + "    •    " + r["status"] + "     " + r["body"]
@@ -206,6 +206,12 @@ class Planner:
             f"Today    {water} ml logged     •     {today} completed today     •     {total} this week"
         )
 
+    def complete(self, task_id):
+        self.store.update(task_id, status="Done", due=0, created=time.time())
+        self.h.pet.pose("celebrating")
+        self.refresh()
+        self.h.box.refresh()
+
     def action(self, k):
         if k in ("This week", "All"):
             self.week = k == "This week"
@@ -215,9 +221,9 @@ class Planner:
                 if r["kind"] == "Opportunity":
                     self.store.update(r["id"], due=0)
                 else:
-                    self.store.update(
-                        r["id"], status="Done", due=0, created=time.time()
-                    )
+                    self.complete(r["id"])
+                    self.h.note.refresh_tasks()
+                    return
                 self.h.pet.pose("celebrating")
             else:
                 self.store.update(

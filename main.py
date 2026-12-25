@@ -304,6 +304,25 @@ if __name__ == "__main__":
             check.capture()
             app.processEvents()
             ok = bool(check.box.store.find("smoke")) and not check.pet.pixmap().isNull()
+            if "--voice-test" in sys.argv:
+                import shutil
+
+                v = check.voice
+                v.action = 0
+                shutil.copyfile(Path("site") / "sample.wav", v.path)
+                v.recording = True
+                v.changed(v.recorder.RecorderState.StoppedState)
+                loop = C.QEventLoop()
+                timer = C.QTimer()
+                timer.timeout.connect(lambda: loop.quit() if not v.busy else None)
+                timer.start(150)
+                C.QTimer.singleShot(120000, loop.quit)
+                loop.exec()
+                ok = (
+                    ok
+                    and check.note.tasks.count() == 1
+                    and "report" in check.note.tasks.item(0).text().lower()
+                )
             check.note.hide()
             check.voice.abort()
             check.box.store.db.close()
