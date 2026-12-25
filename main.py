@@ -226,6 +226,21 @@ class Home(W.QWidget):
 
 if __name__ == "__main__":
     app = W.QApplication(sys.argv)
+    if "--smoke" in sys.argv:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            check = Home(Path(folder), False)
+            check.box.text.setPlainText("offline smoke")
+            check.box.save()
+            check.pet.show()
+            check.capture()
+            app.processEvents()
+            ok = bool(check.box.store.find("smoke")) and not check.pet.pixmap().isNull()
+            check.voice.abort()
+            check.box.store.db.close()
+            check.cfg.sync()
+            sys.exit(0 if ok else 1)
     app.setApplicationName("Miu")
     app.setWindowIcon(G.QIcon(str(art)))
     app.setQuitOnLastWindowClosed(False)

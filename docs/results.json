@@ -1,0 +1,12 @@
+{
+  "system": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "init_ms": 4944.1,
+  "capture_ms": 21.721,
+  "save_ms": 18.954,
+  "idle_one_core_percent": 0.156,
+  "rss_mib": 90.28,
+  "10000_ms": 1.455,
+  "100000_ms": 34.936,
+  "copy_32MiB_ms": 188.126
+}

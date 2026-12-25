@@ -122,6 +122,10 @@ class Store:
                 raise ValueError("Backup too large")
             for r in json.loads(z.read("items.json")):
                 d = r["digest"]
+                if not isinstance(d, str) or not isinstance(r["meta"], str):
+                    raise ValueError("Invalid record")
+                if d and not r["name"]:
+                    raise ValueError("Missing file name")
                 if d:
                     if not re.fullmatch("[a-f0-9]{64}", d):
                         raise ValueError("Invalid digest")

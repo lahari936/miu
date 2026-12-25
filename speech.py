@@ -18,7 +18,19 @@ def run():
         and not (Path.home() / ".cache" / "whisper" / (model_name + ".pt")).exists()
     ):
         raise FileNotFoundError("Install model first")
-    model = whisper.load_model(model_name)
+    if sys.argv[2] != "download":
+        import hashlib
+
+        cached = Path.home() / ".cache" / "whisper" / (model_name + ".pt")
+        with cached.open("rb") as f:
+            if (
+                hashlib.file_digest(f, "sha256").hexdigest()
+                != whisper._MODELS[model_name].split("/")[-2]
+            ):
+                raise ValueError("Invalid cached model")
+        model = whisper.load_model(str(cached))
+    else:
+        model = whisper.load_model(model_name)
     print(json.dumps({"ready": time.perf_counter() - start}), flush=True)
     for line in sys.stdin:
         job = json.loads(line)

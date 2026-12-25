@@ -17,3 +17,5 @@
 - 8. Style five themes, illustrated mascot variants and keyboard workspace
 
 - 9. Add native Android offline companion and platform startup adapters
+
+- 10. Exercise recovery, benchmark storage and harden imports and model loading

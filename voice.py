@@ -153,6 +153,7 @@ class Voice:
         if (
             it
             and it.data(256)["kind"] == "Voice"
+            and it.data(256)["digest"]
             and not self.busy
             and not self.recording
         ):
@@ -165,7 +166,7 @@ class Voice:
             self.notice("Select a voice note in Inbox first")
 
     def launch(self, download=False):
-        if self.busy:
+        if self.busy or self.recording:
             return
         self.idle.stop()
         self.busy = True

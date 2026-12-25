@@ -1,0 +1,3 @@
+# Windows 11 x64
+Run python -m unittest -v in the environment with QT_QPA_PLATFORM=offscreen. Coverage includes window construction, theme changes, composer interaction, source search, SQLite initial schema and uncommitted transaction rollback, restarts, replayed timer ticks, CSV formulas, media ZIP round trip and invalid names/hashes. bench_voice.ps1 separately exercised the model. See recorded gate outcomes in PROJECT_STATE.json.
+No verified physical mic, external app insertion, live tray, screen reader, pairing, Android or non-Windows sessions. Reopening after uncommitted close does not simulate power loss.

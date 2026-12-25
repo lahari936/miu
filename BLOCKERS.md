@@ -17,3 +17,5 @@
 - 8. Screen reader, custom palette contrast and per-monitor live QA outstanding
 
 - 9. Android SDK and device unavailable, no authenticated sync yet, macOS and Linux unverified
+
+- 10. Native integration, long soak, accessibility, decoder isolation and audit of bundled libraries remain

@@ -17,3 +17,5 @@
 - 8. Style five themes, illustrated mascot variants and keyboard workspace | Remaining Screen reader, custom palette contrast and per-monitor live QA outstanding
 
 - 9. Add native Android offline companion and platform startup adapters | Remaining Android SDK and device unavailable, no authenticated sync yet, macOS and Linux unverified
+
+- 10. Exercise recovery, benchmark storage and harden imports and model loading | Remaining Native integration, long soak, accessibility, decoder isolation and audit of bundled libraries remain
