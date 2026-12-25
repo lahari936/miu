@@ -87,7 +87,14 @@ class Inbox:
         ]
         row(h.inbox, *self.tools)
         self.info = W.QLabel("Double-click to preview   •   Ctrl + Enter saves")
-        h.inbox.addWidget(self.info)
+        from memory import index, related
+
+        row(
+            h.inbox,
+            self.info,
+            button("Index file", lambda: index(self)),
+            button("Related", lambda: related(self)),
+        )
         for sig in (
             self.query.textChanged,
             self.kind.currentIndexChanged,
@@ -169,6 +176,11 @@ class Inbox:
             self.add(m.text())
 
     def add(self, body, path=None, kind="", **kw):
+        from memory import classify
+
+        meta = json.loads(kw.get("meta", "{}"))
+        meta["topics"] = classify(body)
+        kw["meta"] = json.dumps(meta, ensure_ascii=False)
         i = self.store.add(body, path, kind, **kw)
         self.h.pet.pose("saving")
         self.refresh()
@@ -213,13 +225,18 @@ class Inbox:
             self.kind.currentText() if self.kind.currentIndex() else "",
         ):
             line = (
-                ("★ " if r["star"] else "")
-                + ("◆ " if r["pin"] else "")
-                + r["kind"]
-                + "    "
-                + time.strftime("%d %b   %H:%M", time.localtime(r["created"]))
-                + "    "
-                + str(json.loads(r["meta"]).get("tags", ""))
+                f"#{r['id']}   "
+                + str(json.loads(r["meta"]).get("topics", ""))
+                + "   "
+                + (
+                    ("★ " if r["star"] else "")
+                    + ("◆ " if r["pin"] else "")
+                    + r["kind"]
+                    + "    "
+                    + time.strftime("%d %b   %H:%M", time.localtime(r["created"]))
+                    + "    "
+                    + str(json.loads(r["meta"]).get("tags", ""))
+                )
             )
             item = W.QListWidgetItem(line + "\n" + (r["name"] + "  " + r["body"])[:600])
             item.setData(256, dict(r))

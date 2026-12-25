@@ -9,3 +9,5 @@
 - 4. Live mic and app insertion, human accents, streaming, VAD accuracy and push-to-talk need validation
 
 - 5. Only explicit command patterns and fixed intervals, OS alerts and DST transitions unverified
+
+- 6. Limited synonym matching, no embeddings, optional OCR needs Tesseract, parser isolation pending

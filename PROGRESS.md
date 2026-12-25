@@ -9,3 +9,5 @@
 - 4. Add opt-in voice recording, local Whisper worker and guarded dictation
 
 - 5. Schedule tasks, focus sessions, recurring wellness prompts and water logs
+
+- 6. Add dated evidence retrieval, topic expansion and local file indexing

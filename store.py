@@ -86,7 +86,9 @@ class Store:
             )
 
     def find(self, q="", flag="Inbox", kind=""):
-        terms = re.findall(r"\w+", q)
+        from memory import plan
+
+        kind, filters, values, terms = plan(q, kind)
         sql = "select * from items where " + (
             "star=1 and flag!='Trash'" if flag == "Favorites" else "flag=?"
         )
@@ -94,9 +96,12 @@ class Store:
         if kind:
             sql += " and kind=?"
             args.append(kind)
+        if filters:
+            sql += " and " + " and ".join(filters)
+            args.extend(values)
         if terms:
             sql += " and id in (select rowid from idx where idx match ?)"
-            args.append(" AND ".join('"' + t + '"*' for t in terms))
+            args.append(terms)
         return self.db.execute(
             sql + " order by pin desc,created desc limit 500", args
         ).fetchall()[::-1]
