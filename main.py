@@ -143,6 +143,9 @@ class Home(W.QWidget):
         from inbox import Inbox
 
         self.box = Inbox(self, button, row)
+        from voice import Voice
+
+        self.voice = Voice(self, button, row)
         self.settings.addStretch()
         self.timer = C.QTimer(self)
         self.timer.timeout.connect(self.tick)
@@ -155,7 +158,10 @@ class Home(W.QWidget):
                 from pynput.keyboard import GlobalHotKeys
 
                 self.keys = GlobalHotKeys(
-                    {"<ctrl>+<alt>+m": lambda: self.hot.emit("capture")}
+                    {
+                        "<ctrl>+<alt>+d": lambda: self.hot.emit("dictate"),
+                        "<ctrl>+<alt>+m": lambda: self.hot.emit("capture"),
+                    }
                 )
                 self.keys.start()
             except (ImportError, OSError, RuntimeError):
@@ -185,6 +191,9 @@ class Home(W.QWidget):
         self.visibility()
 
     def shortcut(self, key):
+        if key == "dictate":
+            self.voice.toggle(True)
+            return
         self.capture()
 
     def capture(self):

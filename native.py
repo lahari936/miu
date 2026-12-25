@@ -37,3 +37,21 @@ def fullscreen():
     return ctypes.windll.shell32.SHQueryUserNotificationState(
         ctypes.byref(state)
     ) == 0 and state.value in (2, 3, 4)
+
+
+def foreground():
+    return ctypes.windll.user32.GetForegroundWindow() if sys.platform == "win32" else 0
+
+
+def insert(target, text):
+    if not target or foreground() != target:
+        return False
+    from pynput.keyboard import Controller
+
+    kb = Controller()
+    for char in text.replace("\n", " ").replace("\r", " "):
+        if foreground() != target:
+            return False
+        if char.isprintable():
+            kb.type(char)
+    return True

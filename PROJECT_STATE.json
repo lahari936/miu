@@ -1,14 +1,14 @@
 {
-  "current_phase": 4,
+  "current_phase": 5,
   "current_task": "Next PRD phase",
   "completed_tasks": [
     "init",
     "Select native Qt architecture and acceptance gates",
     "Build transparent bunny, workspace, tray and OS hooks",
-    "Persist searchable captures, managed media and reversible edits"
+    "Persist searchable captures, managed media and reversible edits",
+    "Add opt-in voice recording, local Whisper worker and guarded dictation"
   ],
   "pending_tasks": [
-    4,
     5,
     6,
     7,
@@ -23,14 +23,16 @@
   "test_results": [
     "1 format, lint, compile",
     "2 format, lint, compile, unittest and mypy",
-    "3 format, lint, compile, unittest and mypy"
+    "3 format, lint, compile, unittest and mypy",
+    "4 format, lint, compile, unittest and mypy"
   ],
   "known_bugs": [],
   "blockers": [
     "No proprietary source audit or model comparison yet",
     "Live shortcuts, monitor scaling, startup and fullscreen need interactive checks",
-    "Large copies synchronous, media codecs and real drag gestures unverified"
+    "Large copies synchronous, media codecs and real drag gestures unverified",
+    "Live mic and app insertion, human accents, streaming, VAD accuracy and push-to-talk need validation"
   ],
-  "last_successful_commit": "99b7a0cd413dc6d83b6a12b5dc692b78c0a0995a",
-  "next_executable_action": "Execute phase 4"
+  "last_successful_commit": "b992311f1f9b021c5bc32f089788785b4413f949",
+  "next_executable_action": "Execute phase 5"
 }

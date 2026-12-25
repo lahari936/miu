@@ -13,6 +13,8 @@ class UI(unittest.TestCase):
         self.h = Home(Path(self.tmp.name), False)
 
     def tearDown(self):
+        self.h.voice.abort()
+        self.h.voice.tmp.cleanup()
         self.h.box.store.db.close()
         self.h.pet.hide()
         self.h.hide()

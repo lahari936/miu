@@ -5,3 +5,5 @@
 - 2. Build transparent bunny, workspace, tray and OS hooks | Remaining Live shortcuts, monitor scaling, startup and fullscreen need interactive checks
 
 - 3. Persist searchable captures, managed media and reversible edits | Remaining Large copies synchronous, media codecs and real drag gestures unverified
+
+- 4. Add opt-in voice recording, local Whisper worker and guarded dictation | Remaining Live mic and app insertion, human accents, streaming, VAD accuracy and push-to-talk need validation

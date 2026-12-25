@@ -1,0 +1,1 @@
+Run bench_voice.ps1 from PowerShell with system Python, openai-whisper, FFmpeg and base.pt. Synthetic English 8 words correctly returned twice. Model ready 29.532 s including imports, first inference 8.717 s and second 4.111 s (17.094 and 15.078 CPU seconds). No partial output. Does not establish human accuracy. Keep worker warm for three minutes. No comparative claims.

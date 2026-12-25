@@ -5,3 +5,5 @@
 - 2. Build transparent bunny, workspace, tray and OS hooks
 
 - 3. Persist searchable captures, managed media and reversible edits
+
+- 4. Add opt-in voice recording, local Whisper worker and guarded dictation
