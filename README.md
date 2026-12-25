@@ -2,7 +2,7 @@
 
 Everything on your mind, one little companion.
 
-Miu is a local desktop inbox with a draggable bunny. Save a thought, keep an attachment, schedule a reminder or track an application. No account or subscription. The repository is named **niu**. The app is named **Miu**.
+Miu is a local desktop inbox with a draggable bunny. Save a thought, keep an attachment, schedule a reminder or track an application. No account or subscription. The repository is named **miu**. The app is named **Miu**.
 
 **0.1.0 private preview.** Windows 11 x64 source and packaged offscreen tests passed. This is a development build. No public downloads, signed installers or verified live dictation yet. Android source is experimental. See [test report](docs/TEST_REPORT.md) and [open gaps](BLOCKERS.md).
 

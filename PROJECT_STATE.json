@@ -77,7 +77,7 @@
   ],
   "last_successful_commit": "490b5290f1b8159fa983710f8483e599c472e007",
   "next_executable_action": "Validate interactive Windows voice and installer on clean machine",
-  "repository": "https://github.com/lahari936/niu",
+  "repository": "https://github.com/lahari936/miu",
   "release": "0.1.0 private preview",
   "artifacts": "dist/ and docs/windows-preview-checksums.txt"
 }
